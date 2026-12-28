@@ -1,0 +1,48 @@
+plugins {
+    id("com.gtnewhorizons.retrofuturagradle") version "2.0.6"
+}
+
+group = "org.rtgpworldtree"
+version = "0.1.0"
+
+base {
+    archivesName.set("RTGP-WorldTree-1.12.2")
+}
+
+minecraft {
+    mcVersion = "1.12.2"
+    username = "Developer"
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // 编译期依赖，CI 下到 libs/（见 .github/workflows/build.yml）
+    compileOnly(files("libs/cavebiomesapi-1.1.6.jar"))
+    compileOnly(rfg.deobf(files("libs/RTGP-SkyRailway-1.12.2-0.6.6.jar")))
+}
+
+java {
+    // 产物必须是 Java 8 字节码。
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of(8))
+    }
+}
+
+tasks.withType<JavaCompile> {
+    options.encoding = "UTF-8"
+    options.isFork = true
+    options.forkOptions.jvmArgs = listOf("-Xmx4G")
+}
+
+tasks.withType<Jar> {
+    manifest {
+        attributes(
+            "Implementation-Vendor" to "bugedeyanzi",
+            "Implementation-Title" to "RTGP-WorldTree",
+            "Implementation-Version" to project.version
+        )
+    }
+}
