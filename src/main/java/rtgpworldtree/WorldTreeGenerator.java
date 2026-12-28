@@ -94,7 +94,7 @@ public class WorldTreeGenerator implements IWorldGenerator {
         final int cz = spawn.getZ() + (int) Math.round(Math.sin(angle) * RTGPWorldTree.distance);
 
         // 中心区块（可能还没生成 → 这里触发它生成，只发生一次）
-        final Chunk center = world.getChunkFromChunkCoords(cx >> 4, cz >> 4);
+        final Chunk center = world.getChunk(cx >> 4, cz >> 4);
         if (center == null) return null;
 
         final int maxY = WorldHeightAPI.getMaxY();
