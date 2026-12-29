@@ -5,6 +5,7 @@ import java.io.File;
 import net.minecraftforge.common.config.Configuration;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
+import net.minecraftforge.fml.common.event.FMLServerStartingEvent;
 import net.minecraftforge.fml.common.registry.GameRegistry;
 
 /**
@@ -19,7 +20,7 @@ public class RTGPWorldTree {
 
     public static final String MODID = "rtgpworldtree";
     public static final String NAME = "RTGP-WorldTree";
-    public static final String VERSION = "0.1.0";
+    public static final String VERSION = "0.1.1";
 
     /** 世界树离世界出生点的距离（格）。 */
     public static int distance = 2000;
@@ -46,5 +47,10 @@ public class RTGPWorldTree {
         if (enabled) {
             GameRegistry.registerWorldGenerator(new WorldTreeGenerator(), 0);
         }
+    }
+
+    @Mod.EventHandler
+    public void serverStarting(FMLServerStartingEvent event) {
+        event.registerServerCommand(new CommandRTGWT());
     }
 }

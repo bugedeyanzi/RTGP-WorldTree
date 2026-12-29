@@ -17,9 +17,16 @@
 | `glowFruit` | true | 树冠里撒萤石「光果」（晚上会亮） |
 | `enabled` | true | 总开关 |
 
+## 命令
+
+| 命令 | 说明 |
+|---|---|
+| `/rtgwt locate` | 打印世界树的坐标（x, z） |
+| `/rtgwt tp` | 传送到世界树旁（权限等级 2：单人开作弊 / 服务器 OP） |
+
 ## 状态
 
-0.1.0：第一版（未实机）。
+0.1.1：第一版 + `/rtgwt locate` / `/rtgwt tp` 命令（未实机）。
 
 设计见 [docs/worldtree-plan.md](docs/worldtree-plan.md)。
 

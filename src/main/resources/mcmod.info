@@ -3,7 +3,7 @@
     "modid": "rtgpworldtree",
     "name": "RTGP-WorldTree",
     "description": "RTGP-SkyRailway 的联动 mod：每张存档只生成一棵参天世界树（离出生点 N 格，种子决定方向）。",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "mcversion": "1.12.2",
     "url": "https://github.com/bugedeyanzi/RTGP-WorldTree",
     "authorList": ["bugedeyanzi"],

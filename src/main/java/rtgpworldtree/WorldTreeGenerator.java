@@ -84,14 +84,21 @@ public class WorldTreeGenerator implements IWorldGenerator {
         WorldTreePainter.paintChunk(world, chunkX, chunkZ, plan, RTGPWorldTree.glowFruit);
     }
 
-    private WorldTreePlan buildPlan(World world, long seed) {
-
+    /** 树的中心（cx, cz）：世界出生点 + 种子角度 × distance。不加载区块。 */
+    public static int[] treeCenter(World world) {
         final BlockPos spawn = world.getSpawnPoint();
-        final Random rnd = new Random(seed * 0x9E3779B97F4A7C15L + 0x5EEDL);
+        final Random rnd = new Random(world.getSeed() * 0x9E3779B97F4A7C15L + 0x5EEDL);
         final double angle = rnd.nextDouble() * Math.PI * 2.0;
-
         final int cx = spawn.getX() + (int) Math.round(Math.cos(angle) * RTGPWorldTree.distance);
         final int cz = spawn.getZ() + (int) Math.round(Math.sin(angle) * RTGPWorldTree.distance);
+        return new int[]{cx, cz};
+    }
+
+    private WorldTreePlan buildPlan(World world, long seed) {
+
+        final int[] c = treeCenter(world);
+        final int cx = c[0];
+        final int cz = c[1];
 
         // 中心区块（可能还没生成 → 这里触发它生成，只发生一次）
         final Chunk center = world.getChunk(cx >> 4, cz >> 4);

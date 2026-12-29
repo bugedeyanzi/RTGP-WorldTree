@@ -3,7 +3,7 @@ plugins {
 }
 
 group = "org.rtgpworldtree"
-version = "0.1.0"
+version = "0.1.1"
 
 base {
     archivesName.set("RTGP-WorldTree-1.12.2")
